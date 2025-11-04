@@ -6,7 +6,15 @@ class TaskManager:
     def __init__(self):
         self.tasks_file = "tasks.json"
         self.tasks = self.load_tasks()
-
+    def show_statistics(self):
+        """Tampilkan statistik task"""
+        total = len(self.tasks)
+        completed = sum(1 for t in self.tasks if t['completed'])
+        pending = total - completed
+        print(f"\n STATISTIK")
+        print(f"Total Task: {total}")
+        print(f"Selesai: {completed}")
+        print(f"Pending: {pending}")
     def load_tasks(self):
         """Load tasks dari file JSON"""
         if os.path.exists(self.tasks_file):
@@ -68,6 +76,7 @@ class TaskManager:
         for i, task in enumerate(self.tasks, 1):
             task['id'] = i
         self.save_tasks()
+        
 
     def show_menu(self):
         """Tampilkan menu"""
@@ -79,6 +88,7 @@ class TaskManager:
         print("3. Selesaikan Task")
         print("4. Hapus Task")
         print("5. Keluar")
+        print("6. Statistik")
         print("="*60)
 
     def run(self):
@@ -88,7 +98,7 @@ class TaskManager:
 
         while True:
             self.show_menu()
-            choice = input("\nPilih menu (1-5): ").strip()
+            choice = input("\nPilih menu (1-6): ").strip()
 
             if choice == '1':
                 title = input("Judul task: ").strip()
@@ -101,6 +111,11 @@ class TaskManager:
 
             elif choice == '2':
                 self.list_tasks()
+
+
+            elif choice == '6':
+                # Tampilkan statistik task
+                self.show_statistics()
 
             elif choice == '3':
                 self.list_tasks()
